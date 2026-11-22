@@ -121,7 +121,7 @@ components:
 
 # Workbench design specification
 
-Read this file before building or changing a Workbench interface. It defines the visual language, layout, interaction rules, and component choices for a compact Tauri desktop application. [CLAUDE.md](CLAUDE.md) is the entry point for Claude Code. [SPEC.md](SPEC.md) covers the starter application's scope.
+Read this file before building or changing a Workbench interface. It defines the visual language, layout, interaction rules, and component choices for a compact Tauri desktop application. [CLAUDE.md](CLAUDE.md) is the entry point for Claude Code. [README.md](README.md) covers the starter and includes a worked example prompt.
 
 The front matter records the design tokens in a format an agent can scan. Runtime values come from [themes.css](src/styles/themes.css). [globals.css](src/styles/globals.css) maps those values into Tailwind, [components.css](src/styles/components.css) defines shared control styles, and [layout.css](src/styles/layout.css) implements the explorer shell. Resolve discrepancies against the running styles before changing a value.
 

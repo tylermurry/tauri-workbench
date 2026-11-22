@@ -27,4 +27,31 @@ Use `bun run dev` to preview the same interface in a browser. Run `bun run typec
 
 ## Design-system experiment
 
-From a disposable copy, give Claude Code the **Connection Manager** prompt in [SPEC.md](SPEC.md). Verify that the generated screen uses existing controls and works at 1280×800 and 900×650 in both appearances. Compare the density, selected-row treatment, and inspector against the rules in DESIGN.md. Review the diff to confirm that the design specification and shared theme stayed intact.
+In a disposable clone or copy, run `bun install --frozen-lockfile`. Open Claude Code in that directory and paste this prompt.
+
+```text
+Build a Connection Manager screen in Tauri Workbench. Read DESIGN.md and
+CLAUDE.md first. Use Kitchen Sink as a reference and compose the existing
+controls in src/components/ui with the existing semantic theme tokens.
+Keep DESIGN.md and src/styles/themes.css intact.
+
+Add a Connection Manager entry under Demos. In the workspace, show a compact
+list of sample connections with a name, type, and readable status. Add a
+search field that filters by name or host and a primary New connection button.
+Show an empty state with a way to clear the search when no connections match.
+
+Selecting a connection opens its details in the right panel. Let users edit
+the name, type, host, and port, and save or cancel. Validate the required fields
+and show errors next to the relevant inputs. Keep the actions reachable while
+the details scroll. Use in-memory sample data for the list and edits.
+
+Apply the selected-row treatment from DESIGN.md across the entire row and
+preserve it on hover. Keep selection and editing usable with a keyboard.
+Check light and dark appearances at 1280×800 and 900×650. Run
+bun run typecheck, bun run test, and bun run build. Report what you verified.
+```
+
+1. Run `bun run tauri dev` and open **Demos → Connection Manager**.
+2. In both light and dark appearances, check the screen at 1280×800 and 900×650. Compare list density, selected-row styling, and inspector spacing with [DESIGN.md](DESIGN.md). Check that the primary action and inspector controls stay reachable at the smaller size.
+3. Use the keyboard to select a row and edit its details. Try saving with a required field blank, then fix it and save. Create a connection, cancel an edit, and search for a term with no matches to check recovery.
+4. Run `git status --short` and review `git diff` and any new files. Confirm the screen uses existing controls and that `DESIGN.md` and `src/styles/themes.css` are unchanged.
