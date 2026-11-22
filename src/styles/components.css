@@ -1,0 +1,115 @@
+@layer components {
+  .wb-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: var(--control-height); padding-inline: 11px; flex-shrink: 0;
+    border: 1px solid transparent; border-radius: var(--control-radius);
+    font-size: 13px; font-weight: 550; white-space: nowrap;
+    user-select: none;
+  }
+  .wb-button svg { width: 16px; height: 16px; pointer-events: none; }
+  .wb-button[data-variant="default"] { background: var(--primary); color: var(--primary-foreground); }
+  .wb-button[data-variant="default"]:hover:not(:disabled) { background: var(--primary-hover); }
+  .wb-button[data-variant="secondary"] { background: var(--secondary); }
+  .wb-button[data-variant="outline"] { background: var(--field); border-color: var(--input); }
+  .wb-button[data-variant="ghost"] { color: var(--secondary-foreground); }
+  .wb-button[data-variant="destructive"] { background: var(--danger-surface); color: var(--destructive); }
+  .wb-button[data-variant="destructive"]:hover:not(:disabled) { background: color-mix(in srgb, var(--danger-surface), var(--destructive) 16%); }
+  .wb-button:is([data-variant="outline"], [data-variant="ghost"], [data-variant="secondary"]):is(:hover:not(:disabled), [aria-expanded="true"]) { background: var(--hover); color: var(--foreground); }
+  .wb-button[data-variant="link"] { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+  .wb-button:is(:disabled, [data-disabled]) { opacity: .48; }
+  .wb-button:is([data-size="xs"], [data-size="sm"], [data-size="icon-xs"], [data-size="icon-sm"]) { height: var(--control-small); padding-inline: 7px; font-size: 12px; }
+  .wb-button:is([data-size="icon"], [data-size="icon-lg"]) { width: var(--control-height); padding: 0; }
+  .wb-button:is([data-size="icon-sm"], [data-size="icon-xs"]) { width: var(--control-small); padding: 0; }
+  .wb-field {
+    width: 100%; min-width: 0; min-height: var(--control-height); background: var(--field);
+    border: 1px solid var(--input); border-radius: var(--control-radius); padding: 5px 9px; font-size: 13px;
+  }
+  .wb-field::placeholder { color: var(--muted-foreground); }
+  .wb-field:is(:disabled, [data-disabled]) { opacity: .5; }
+  .wb-field[aria-invalid="true"] { border-color: var(--destructive); }
+  textarea.wb-field { min-height: 76px; resize: vertical; }
+  .field-label { display: grid; gap: 5px; font-size: 12px; color: var(--secondary-foreground); font-weight: 550; }
+  .icon-input { position: relative; min-width: 0; }
+  .icon-input > svg { position: absolute; top: 8px; left: 9px; width: 15px; height: 15px; color: var(--muted-foreground); pointer-events: none; }
+  .icon-input > input { padding-left: 30px; }
+
+  .wb-popup {
+    background: var(--popover); color: var(--foreground); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--elevation); outline: none;
+  }
+  .wb-menu { padding: 4px; min-width: 148px; max-height: var(--available-height); overflow: auto; }
+  .wb-menu-item {
+    display: flex; align-items: center; gap: 8px; min-height: 28px;
+    padding: 4px 8px; border-radius: var(--control-radius); font-size: 12px; outline: none;
+    cursor: default; white-space: nowrap; user-select: none;
+  }
+  .wb-menu-item svg { height: 15px; width: 15px; }
+  .wb-menu-item:is([data-highlighted], [data-active]) { background: var(--accent); color: var(--accent-foreground); }
+  .wb-menu-item[data-disabled] { opacity: .45; }
+  .wb-menu-label { padding: 5px 8px; color: var(--muted-foreground); font-size: 11px; font-weight: 600; }
+  .wb-select-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+  .wb-select-trigger svg { color: var(--muted-foreground); }
+  .wb-select-popup { min-width: var(--anchor-width); max-width: var(--available-width); }
+
+  .wb-backdrop { position: fixed; inset: 0; background: var(--scrim); z-index: 40; }
+  .wb-dialog {
+    position: fixed; z-index: 41; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px;
+  }
+  .wb-dialog h2 { font-size: 17px; }
+  .wb-dialog p { color: var(--muted-foreground); }
+  .wb-dialog-close { position: absolute; right: 12px; top: 12px; }
+  .wb-dialog-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+  .wb-check, .wb-radio {
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 16px; height: 16px; flex-shrink: 0; padding: 0; vertical-align: middle;
+    border: 1px solid var(--input); background: var(--field);
+  }
+  .wb-check { border-radius: 4px; }
+  .wb-radio { border-radius: 50%; }
+  .wb-check:is([data-checked], [data-indeterminate]), .wb-radio[data-checked] { border-color: var(--primary); color: var(--primary-foreground); background: var(--primary); }
+  .wb-radio-dot { display: block; border-radius: 50%; width: 6px; height: 6px; background: currentColor; }
+  .wb-switch {
+    width: 30px; height: 17px; border-radius: 20px; border: 1px solid var(--input);
+    display: inline-flex; align-items: center; padding-inline: 2px; background: var(--secondary); vertical-align: middle;
+  }
+  .wb-switch[data-checked] { border-color: var(--primary); background: var(--primary); }
+  .wb-switch-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--secondary-foreground); }
+  .wb-switch-thumb[data-checked] { transform: translateX(13px); background: var(--primary-foreground); }
+
+  .wb-tabs { min-width: 0; }
+  .wb-tabs-list { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--border); }
+  .wb-tab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding-inline: 8px; min-height: 32px; border-bottom: 2px solid transparent;
+    color: var(--muted-foreground); font-size: 12px; white-space: nowrap;
+  }
+  .wb-tab:hover { color: var(--foreground); background: var(--hover); }
+  .wb-tab[data-active] { border-bottom-color: var(--primary); color: var(--foreground); }
+  .wb-tab:disabled { opacity: .48; }
+  .wb-toggle-group { display: inline-flex; gap: 3px; padding: 3px; background: var(--background); border: 1px solid var(--border); border-radius: var(--control-radius); }
+  .wb-toggle-group [aria-pressed="true"] { color: var(--accent-foreground); background: var(--accent); }
+  .wb-badge {
+    display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+    height: 21px; padding-inline: 7px; white-space: nowrap;
+    border: 1px solid transparent; border-radius: var(--control-radius); font-size: 11px; font-weight: 550;
+  }
+  .wb-badge svg { width: 12px; height: 12px; }
+  .wb-badge[data-variant="default"] { background: var(--accent); color: var(--accent-foreground); }
+  .wb-badge[data-variant="secondary"] { background: var(--secondary); color: var(--secondary-foreground); }
+  .wb-badge[data-variant="outline"] { border-color: var(--border); color: var(--secondary-foreground); }
+  .wb-badge[data-variant="success"] { background: var(--success-surface); color: var(--success); }
+  .wb-badge[data-variant="warning"] { background: var(--warning-surface); color: var(--warning); }
+  .wb-badge[data-variant="destructive"] { background: var(--danger-surface); color: var(--destructive); }
+  .wb-progress-track { height: 6px; border-radius: 20px; background: var(--secondary); overflow: hidden; }
+  .wb-progress-indicator { height: 100%; background: var(--primary); border-radius: inherit; }
+  .wb-state { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 24px 16px; }
+  .wb-state-icon { display: grid; place-items: center; height: 36px; width: 36px; border-radius: var(--radius); color: var(--muted-foreground); background: var(--secondary); }
+  .wb-alert { display: grid; grid-template-columns: 16px 1fr; gap: 4px 10px; align-items: start; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .wb-alert[data-variant="destructive"] { background: var(--danger-surface); color: var(--destructive); }
+  .wb-alert > :not(svg) { grid-column: 2; }
+  .wb-alert svg { margin-top: 2px; height: 16px; width: 16px; }
+  .wb-skeleton { border-radius: var(--control-radius); background: var(--secondary); }
+  .wb-separator { border: 0; height: 1px; background: var(--border); margin: 4px; }
+}
