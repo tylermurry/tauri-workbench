@@ -2,6 +2,8 @@
 
 A Tauri 2 starter for compact desktop applications. Open **Foundations** for the palette and type scale. Under **Demos**, open **Kitchen Sink** to try desktop controls, menus, forms, overlays, data views, and status feedback in one place.
 
+<img width="1345" height="860" alt="image" src="https://github.com/user-attachments/assets/b51ffaef-859b-40ed-a2d0-bd2f54360f5d" />
+
 ## Design specification
 
 [DESIGN.md](DESIGN.md) is the complete design reference. It covers light and dark tokens, desktop density, layout, component choices, interaction states, and a reusable prompt for new screens. [CLAUDE.md](CLAUDE.md) points Claude Code to the spec and repository conventions.
