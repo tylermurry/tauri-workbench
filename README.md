@@ -2,7 +2,7 @@
 
 A Tauri 2 starter for compact desktop applications. Open **Foundations** for the palette and type scale. Under **Demos**, open **Kitchen Sink** to try desktop controls, menus, forms, overlays, data views, and status feedback in one place.
 
-<img width="1345" height="860" alt="image" src="https://github.com/user-attachments/assets/b51ffaef-859b-40ed-a2d0-bd2f54360f5d" />
+<img width="1463" height="1065" alt="image" src="https://github.com/user-attachments/assets/c9db7e5f-c3e1-4983-a4d7-dc3b17770217" />
 
 ## Design specification
 
