@@ -1,6 +1,8 @@
 # Tauri Workbench
 
-A Tauri 2 starter for compact desktop applications. Open **Foundations** for the palette and type scale. Under **Demos**, open **Kitchen Sink** to try desktop controls, menus, forms, overlays, data views, and status feedback in one place.
+A Tauri 2 starter for compact desktop applications. Open **Welcome → Getting started** for setup and first steps. **Design System** contains the palette, type scale, and Kitchen Sink demos for desktop controls, menus, forms, overlays, data views, and status feedback.
+
+Workbench opens directly to Getting started. Collapse the left panel to an icon rail, toggle the right panel and bottom dock from the toolbar, or try **Split view** in Kitchen Sink.
 
 <img width="1463" height="1065" alt="image" src="https://github.com/user-attachments/assets/c9db7e5f-c3e1-4983-a4d7-dc3b17770217" />
 
@@ -37,7 +39,7 @@ CLAUDE.md first. Use Kitchen Sink as a reference and compose the existing
 controls in src/components/ui with the existing semantic theme tokens.
 Keep DESIGN.md and src/styles/themes.css intact.
 
-Add a Connection Manager entry under Demos. In the workspace, show a compact
+Add a Connection Manager entry under Design System. In the workspace, show a compact
 list of sample connections with a name, type, and readable status. Add a
 search field that filters by name or host and a primary New connection button.
 Show an empty state with a way to clear the search when no connections match.
@@ -53,7 +55,7 @@ Check light and dark appearances at 1280×800 and 900×650. Run
 bun run typecheck, bun run test, and bun run build. Report what you verified.
 ```
 
-1. Run `bun run tauri dev` and open **Demos → Connection Manager**.
+1. Run `bun run tauri dev` and open **Design System → Connection Manager**.
 2. In both light and dark appearances, check the screen at 1280×800 and 900×650. Compare list density, selected-row styling, and inspector spacing with [DESIGN.md](DESIGN.md). Check that the primary action and inspector controls stay reachable at the smaller size.
 3. Use the keyboard to select a row and edit its details. Try saving with a required field blank, then fix it and save. Create a connection, cancel an edit, and search for a term with no matches to check recovery.
 4. Run `git status --short` and review `git diff` and any new files. Confirm the screen uses existing controls and that `DESIGN.md` and `src/styles/themes.css` are unchanged.

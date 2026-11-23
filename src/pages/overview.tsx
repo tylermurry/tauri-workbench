@@ -11,7 +11,7 @@ const links = [
 
 export function OverviewPage({ onNavigate }: { onNavigate: (id: PageId) => void }) {
   return (
-    <Page title="Overview" description="Browse Foundations for design tokens, or try the components in Kitchen Sink.">
+    <Page title="Overview" description="Browse the design tokens and try the components in Kitchen Sink.">
       <div className="overview-link-grid">
         {links.map(link => (
           <Button key={link.page} variant="ghost" className="overview-link" onClick={() => onNavigate(link.page)}>

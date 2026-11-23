@@ -17,7 +17,7 @@ colors:
   foreground: "#e9edf5"
   secondary-foreground: "#b0bacb"
   muted-foreground: "#929fb4"
-  border: "#353d4b"
+  border: "#2a2f3a"
   input: "#383f4e"
   field: "#1c2028"
   primary: "#84a7ff"
@@ -43,7 +43,7 @@ colors:
   light-foreground: "#222c3f"
   light-secondary-foreground: "#4e5d74"
   light-muted-foreground: "#5d6b83"
-  light-border: "#d5ddeb"
+  light-border: "#dfe5ef"
   light-input: "#cbd4e3"
   light-field: "#ffffff"
   light-primary: "#285bc4"
@@ -180,7 +180,7 @@ Use sentence case for actions, headings, messages, and form labels. Prefer “Sa
 
 ## Layout and spacing
 
-The shell has a shared 48px toolbar and a full-width 27px status row around the navigation rail, flexible workspace, and optional right panel. The panes share top and bottom edges with 8px gutters. Each sidebar starts at 220px, or 188px at window widths up to 950px. Drag a divider or focus it and use the arrow keys to resize a sidebar. Hiding either sidebar gives its space back to the workspace. Validate at 1280×800 and at the 900×650 minimum.
+The shell has a shared 48px toolbar and a 27px status row around the navigation, flexible workspace, and optional right panel. The panes share top and bottom edges with 8px gutters. Each sidebar starts at 220px, or 188px at window widths up to 950px. Collapsing the left sidebar leaves a 30px icon rail with a tooltip for each destination. Drag a divider or focus it and use the arrow keys to resize a pane. Validate at 1280×800 and at the 900×650 minimum.
 
 | Interval | Use |
 | --- | --- |
@@ -195,6 +195,8 @@ A standard control is 32px high, a compact action is 26px high, and a navigation
 
 Keep the shell toolbar and status bar fixed within the app grid. Sidebar and work area should scroll independently. The main pane stops at its scroll bounds. In the work area, allow long forms or lists to scroll without displacing global controls. Use `minmax(0, 1fr)` for shrinking tracks and `min-width: 0` for items that contain variable-length text. Allow toolbars to wrap secondary actions before they clip a primary action.
 
+Kitchen Sink’s Split view uses independently scrolling topic and content panes. The optional bottom dock uses a separate row above the status bar. Preserve room for the workspace as the dock grows.
+
 Use a left-aligned page header and readable example width. The explorer caps pages at 1104px. On a tool screen with a list and inspector, align their top edges and use the list for scanning and selection. Put full values and editing in the inspector. Keep inspector actions reachable while its content scrolls. Align a table's header and body cells and use explicit horizontal scrolling when the minimum usable column widths genuinely exceed the pane.
 
 ## Elevation and depth
@@ -205,7 +207,7 @@ Menus and popovers use the shared `--elevation` shadow, the `--popover` backgrou
 
 ## Components
 
-Use the locally owned controls in [src/components/ui](src/components/ui) first. The sidebar groups Overview, Colors, and Typography under Foundations. Its only demo, Kitchen Sink, gathers working examples under in-page topics with shortcuts to each section. The previews show how Workbench applies the same tokens to desktop controls, menus, data views, and application states. [shadcn/ui components](https://ui.shadcn.com/docs/components)
+Use the locally owned controls in [src/components/ui](src/components/ui) first. The sidebar opens on Welcome → Getting started and groups Overview, Colors, Typography, and Kitchen Sink under Design System. Kitchen Sink gathers working examples under in-page topics with shortcuts to each section. The previews show how Workbench applies the same tokens to desktop controls, menus, data views, and application states. [shadcn/ui components](https://ui.shadcn.com/docs/components)
 
 ### Shared treatment
 
@@ -302,7 +304,7 @@ Use the locally owned controls in [src/components/ui](src/components/ui) first. 
 | Code Block and Kbd | Use monospace. Keep code copyable, preserve indentation, and let long lines scroll. Use distinct keycaps for individual keys, with shortcuts shown only when supported. |
 | Data Table and Table | Use actual table semantics. Keep titles left-aligned, numeric values right-aligned, and cells compact. Explain sorting, filtering, empty, and selected states through text or accessible attributes. |
 | Item | Align leading symbols, primary text, secondary text, and trailing metadata consistently when items form a list. Set one clear primary link or action per item. |
-| Typography | Use the established scale and semantic headings. See Foundations → Typography for the running examples. |
+| Typography | Use the established scale and semantic headings. See Design System → Typography for the running examples. |
 
 ### Conversation and workflows
 
@@ -338,7 +340,9 @@ Dark is the initial appearance when no saved preference exists. Light and Dark a
 
 On macOS, the app toolbar occupies the native title-bar area and retains the native close, minimize, and zoom buttons. Reserve 86px at the leading edge for these controls. Non-interactive toolbar areas move the window. Native HUD vibrancy and a 90% theme tint give the frame a soft frosted finish around the opaque sidebar and workspace. Reduced transparency uses the solid canvas. Windows and Linux use their native title bars above the app toolbar. The browser preview uses the toolbar without a traffic-light inset.
 
-Place the left-panel toggle, Back, and Forward in order at the start of the toolbar, followed by the Workbench mark and name. Place appearance settings and the right-panel toggle at the trailing edge. Give each control an accessible name. Disable Back or Forward when that direction has no page in the current session. Navigating to a new page after going Back replaces the forward branch. Toggling either panel keeps the current page and the sidebar width for the session. The right panel starts closed and shows details for the current page, with section shortcuts on Kitchen Sink. The status bar shows the current appearance and the Tauri Workbench label. Keep local commands in their pane.
+The desktop app opens directly to Getting started in the resizable workspace. Restore its saved bounds and maximized state when its saved title bar is on-screen. Use the centered 1280×800 default on first launch or if the saved title bar is off-screen.
+
+Place the left-panel toggle, Back, and Forward in order at the start of the toolbar, followed by the Workbench mark and name. Place appearance settings, the bottom dock toggle, and the right-panel toggle at the trailing edge. Give each control an accessible name. Disable Back or Forward when that direction has no page in the current session. Navigating to a new page after going Back replaces the forward branch. Remember sidebar visibility and dock height across launches. Sidebar widths belong to the current session. The expanded left panel contains the menu. The right panel and bottom dock show their titles and start closed on first use. The status bar shows the current appearance and the Tauri Workbench label. Keep local commands in their pane.
 
 ## Do and avoid
 

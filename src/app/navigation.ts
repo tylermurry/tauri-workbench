@@ -1,12 +1,13 @@
-import { Blend, Box, Compass, Layers3, Type } from "lucide-react";
+import { Blend, BookOpen, Box, Compass, Layers3, Type } from "lucide-react";
 
 export const navigation = [
-  { label: "Foundations", items: [
+  { label: "Welcome", items: [
+    { id: "getting-started", label: "Getting started", icon: BookOpen },
+  ] },
+  { label: "Design System", items: [
     { id: "overview", label: "Overview", icon: Compass },
     { id: "colors", label: "Colors", icon: Blend },
     { id: "typography", label: "Typography", icon: Type },
-  ] },
-  { label: "Demos", items: [
     { id: "kitchen-sink", label: "Kitchen Sink", icon: Layers3 },
   ] },
 ] as const;

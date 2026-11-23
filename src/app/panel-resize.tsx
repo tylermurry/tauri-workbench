@@ -25,46 +25,52 @@ export function getPanelLayout(width: number, gutter: number, left: number, righ
 }
 
 type PanelResizeHandleProps = {
-  side: "left" | "right";
+  side: "left" | "right" | "bottom";
   panelId: string;
-  width: number;
+  label?: string;
+  size: number;
   minimum: number;
   maximum: number;
-  onResize: (width: number) => void;
+  onResize: (size: number) => void;
+  className?: string;
 };
 
-export function PanelResizeHandle({ side, panelId, width, minimum, maximum, onResize }: PanelResizeHandleProps) {
-  const drag = useRef<{ pointerId: number; x: number; width: number } | null>(null);
+export function PanelResizeHandle({ side, panelId, label = `Resize ${side} panel`, size, minimum, maximum, onResize, className }: PanelResizeHandleProps) {
+  const drag = useRef<{ pointerId: number; position: number; size: number } | null>(null);
+  const vertical = side === "bottom";
   const direction = side === "left" ? 1 : -1;
+  const previousKey = vertical ? "ArrowUp" : "ArrowLeft";
+  const nextKey = vertical ? "ArrowDown" : "ArrowRight";
 
-  function resize(nextWidth: number) {
-    const clamped = Math.max(minimum, Math.min(maximum, nextWidth));
-    if (clamped !== width) onResize(clamped);
+  function resize(nextSize: number) {
+    const clamped = Math.max(minimum, Math.min(maximum, nextSize));
+    if (clamped !== size) onResize(clamped);
   }
 
   return (
     <div
-      className="panel-resize-handle"
+      className={className ? `panel-resize-handle ${className}` : "panel-resize-handle"}
       role="separator"
       tabIndex={0}
-      aria-label={`Resize ${side} panel`}
+      aria-label={label}
       aria-controls={panelId}
-      aria-orientation="vertical"
+      aria-orientation={vertical ? "horizontal" : "vertical"}
       aria-valuemin={minimum}
       aria-valuemax={maximum}
-      aria-valuenow={width}
-      aria-valuetext={`${width} pixels`}
+      aria-valuenow={size}
+      aria-valuetext={`${size} pixels`}
       onPointerDown={event => {
         if (event.button !== 0 || drag.current) return;
         event.preventDefault();
         event.currentTarget.focus({ preventScroll: true });
         event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = { pointerId: event.pointerId, x: event.clientX, width };
+        drag.current = { pointerId: event.pointerId, position: vertical ? event.clientY : event.clientX, size };
       }}
       onPointerMove={event => {
         const start = drag.current;
         if (start?.pointerId === event.pointerId) {
-          resize(start.width + Math.round(event.clientX - start.x) * direction);
+          const position = vertical ? event.clientY : event.clientX;
+          resize(start.size + Math.round(position - start.position) * direction);
         }
       }}
       onLostPointerCapture={event => {
@@ -72,8 +78,8 @@ export function PanelResizeHandle({ side, panelId, width, minimum, maximum, onRe
       }}
       onKeyDown={event => {
         switch (event.key) {
-          case "ArrowLeft": resize(width - 16 * direction); break;
-          case "ArrowRight": resize(width + 16 * direction); break;
+          case previousKey: resize(size - 16 * direction); break;
+          case nextKey: resize(size + 16 * direction); break;
           case "Home": resize(minimum); break;
           case "End": resize(maximum); break;
           default: return;
