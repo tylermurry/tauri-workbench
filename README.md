@@ -4,7 +4,7 @@ A Tauri 2 starter for compact desktop applications. Open **Welcome → Getting s
 
 Workbench opens directly to Getting started. Collapse the left panel to an icon rail, toggle the right panel and bottom dock from the toolbar, or try **Split view** in Kitchen Sink.
 
-<img width="1463" height="1065" alt="image" src="https://github.com/user-attachments/assets/c9db7e5f-c3e1-4983-a4d7-dc3b17770217" />
+<img width="1468" height="1067" alt="image" src="https://github.com/user-attachments/assets/01ecbdab-7541-4b02-9fe3-82dfed0805c7" />
 
 ## Design specification
 
